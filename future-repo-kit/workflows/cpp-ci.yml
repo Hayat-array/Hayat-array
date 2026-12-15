@@ -1,0 +1,19 @@
+name: C++ compilation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile
+        # Replace with the real source filename/compile command.
+        run: g++ -std=c++17 -Wall -Wextra -Wpedantic main.cpp -o /tmp/application
+      # Add representative automated tests before treating CI as functional verification.
